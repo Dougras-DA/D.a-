@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Básico -->
+  <title>DA Auto Peças</title>
+  <meta name="description" content="DA Auto Peças - Peças automotivas de qualidade com os melhores preços. Compre online ou consulte nossa equipe.">
+  <meta name="keywords" content="auto peças, peças automotivas, loja de autopeças, mecânica, carro, manutenção, DA Auto Peças">
+  <meta name="author" content="DA Auto Peças">
+
+  <!-- Open Graph (para WhatsApp, Facebook, etc.) -->
+  <meta property="og:title" content="DA Auto Peças">
+  <meta property="og:description" content="Peças automotivas de qualidade com os melhores preços.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://da-auto-pecas-site.netlify.app">
+  <meta property="og:image" content="https://da-auto-pecas-site.netlify.app/imagem-site.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DA Auto Peças">
+  <meta name="twitter:description" content="Peças automotivas de qualidade com os melhores preços.">
+  <meta name="twitter:image" content="https://da-auto-pecas-site.netlify.app/imagem-site.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <h1>Bem-vindo à DA Auto Peças</h1>
+  <button onclick="login()">Login</button>
+  <button onclick="logout()">Logout</button>
+  <pre id="profile"></pre>
+
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+  <script>
+    const auth0ClientPromise = auth0.createAuth0Client({
+      domain: "dev-jlguaub2vxgyw6as.us.auth0.com",
+      clientId: "YWuJTkUvQzJ26NR1X1wVmwWHBy0p0GIY",
+      authorizationParams: {
+        redirect_uri: window.location.origin
+      }
+    });
+
+    async function login() {
+      const auth0Client = await auth0ClientPromise;
+      await auth0Client.loginWithRedirect();
+    }
+
+    async function logout() {
+      const auth0Client = await auth0ClientPromise;
+      auth0Client.logout({ returnTo: window.location.origin });
+    }
+
+    async function handleRedirectCallback() {
+      const auth0Client = await auth0ClientPromise;
+      if (window.location.search.includes("code=") && window.location.search.includes("state=")) {
+        await auth0Client.handleRedirectCallback();
+        window.history.replaceState({}, document.title, "/");
+      }
+      const isAuthenticated = await auth0Client.isAuthenticated();
+      if (isAuthenticated) {
+        const user = await auth0Client.getUser();
+        document.getElementById("profile").textContent = JSON.stringify(user, null, 2);
+      }
+    }
+
+    handleRedirectCallback();
+  </script>
+</body>
+</html>
